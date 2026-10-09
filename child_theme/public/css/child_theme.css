@@ -1,0 +1,458 @@
+/* ============================================================
+   Child Theme — child-table column visibility (> 10 columns)
+   Copied from erpnext_theme: §13b, §35, §36, §37.
+   --subtle-accent is defined by erpnext_theme; when that app is
+   not installed we fall back to Frappe's --control-bg.
+   ============================================================ */
+
+/* ============================================================
+   §13b  CONFIGURE COLUMNS DIALOG (gear → Configure Columns)
+   ============================================================ */
+
+/* ── Header row (Fieldname / Column Width labels) ── */
+.form-group:has(.selected-fields) > .row {
+    display: flex !important;
+    align-items: center !important;
+    background: var(--subtle-accent, var(--control-bg)) !important;
+    border: 1px solid var(--border-color) !important;
+    border-bottom: none !important;
+    border-radius: 8px 8px 0 0 !important;
+    margin: 0 0 0 0 !important;
+    padding: 0 12px !important;
+    height: 36px !important;
+}
+.form-group:has(.selected-fields) > .row b {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: var(--text-muted) !important;
+}
+
+/* ── Rows container ── */
+.control-input-wrapper.selected-fields {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 0 0 8px 8px !important;
+    overflow: hidden !important;
+    margin-bottom: 14px !important;
+}
+
+/* ── Each draggable row ── */
+.selected-fields .fields_order {
+    display: flex !important;
+    align-items: center !important;
+    height: 42px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    background: var(--fg-color) !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    cursor: grab !important;
+    transition: background 0.12s ease !important;
+}
+.selected-fields .fields_order:last-child {
+    border-bottom: none !important;
+}
+.selected-fields .fields_order:hover {
+    background: rgba(0,120,215,0.04) !important;
+}
+
+/* Inner Bootstrap row — full width, vertically centred */
+.selected-fields .fields_order > .row {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    flex: 1 !important;
+}
+
+/* Drag handle col */
+.selected-fields .fields_order .col-1:first-child {
+    display: flex !important;
+    align-items: center !important;
+    padding-top: 0 !important;
+    opacity: 0.4 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Field label col */
+.selected-fields .fields_order .col-6 {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--text-color) !important;
+    padding-top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Column-width input col */
+.selected-fields .fields_order .col-4 {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.selected-fields .fields_order .column-width {
+    height: 28px !important;
+    min-height: unset !important;
+    max-width: 72px !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 28px !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+    text-align: right !important;
+    margin: 0 !important;
+}
+
+/* Delete icon col */
+.selected-fields .fields_order .col-1:last-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+}
+
+/* Delete (trash) icon — blue */
+a.remove-field {
+    color: #0078D7 !important;
+    text-decoration: none !important;
+    opacity: 0.75 !important;
+    transition: opacity 0.15s ease !important;
+    display: flex !important;
+    align-items: center !important;
+}
+a.remove-field:hover { opacity: 1 !important; }
+a.remove-field i { color: inherit !important; font-size: 14px !important; }
+
+/* ── "+ Add / Remove Columns" button ── */
+a.add-new-fields {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #0078D7 !important;
+    background: rgba(0,120,215,0.08) !important;
+    border: 1.5px solid rgba(0,120,215,0.30) !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    text-decoration: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+    cursor: pointer !important;
+}
+a.add-new-fields:hover {
+    background: rgba(0,120,215,0.15) !important;
+    border-color: #0078D7 !important;
+    color: #005A9E !important;
+    text-decoration: none !important;
+}
+
+/* ============================================================
+   §35  CONFIGURE COLUMNS — row-number badges + live sum bar
+   ============================================================ */
+
+/* Row number badge (prepended into the field-label col) */
+.row-num-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 20px !important;
+    height: 18px !important;
+    padding: 0 4px !important;
+    background: var(--subtle-accent, var(--control-bg)) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+    margin-right: 8px !important;
+    flex-shrink: 0 !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+}
+
+/* When sum bar is present, flatten the bottom edge of the rows container
+   so the bar connects seamlessly */
+.selected-fields.has-sum-bar {
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Sum bar — sits directly below .selected-fields, shares the border.
+   Uses the same col-1/col-6/col-4/col-1 grid + 0 12px padding as the
+   header row and each draggable row, so columns align pixel-perfectly. */
+.col-width-sum-bar {
+    display: flex !important;
+    align-items: center !important;
+    padding: 8px 12px !important;   /* same horizontal as header & data rows */
+    background: var(--subtle-accent, var(--control-bg)) !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: none !important;
+    border-radius: 0 0 8px 8px !important;
+    margin-bottom: 14px !important;
+}
+/* "Total" label sits in the same col-6 slot as field names */
+.col-width-sum-label {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    color: var(--text-muted) !important;
+    display: flex !important;
+    align-items: center !important;
+}
+/* Sum display occupies the same col-4 slot as the column-width inputs */
+.col-width-sum-display {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+.col-width-sum-value {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: var(--text-color) !important;
+    transition: color 0.2s ease !important;
+}
+.col-width-sum-of {
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+}
+/* Green when all columns fit without scrolling (≤ 10 units) */
+.col-width-sum-bar.sum-ok .col-width-sum-value {
+    color: var(--green-600, #16a34a) !important;
+}
+/* Blue when > 10 units — valid, grid will scroll horizontally */
+.col-width-sum-bar.sum-scroll .col-width-sum-value {
+    color: #0078D7 !important;
+}
+.col-width-sum-bar.sum-scroll .col-width-sum-of {
+    color: #0078D7 !important;
+    font-weight: 600 !important;
+}
+
+/* ============================================================
+   §36  FRAPPE 16 CHILD TABLE HORIZONTAL SCROLL — BACKPORT
+   ============================================================
+   Mirrors the `column-limit-reached` mechanism from Frappe 16.
+   JS adds that class to .form-grid-container when visible
+   columns exceed 10 Bootstrap units.
+   ============================================================ */
+
+/* ── 1. Override Frappe 15's desktop "no-scroll" media query ── */
+@media (min-width: 768px) {
+    .form-grid-container.column-limit-reached {
+        overflow-x: auto !important;
+    }
+    .form-grid-container.column-limit-reached .form-grid {
+        position: relative !important;
+    }
+}
+
+/* ── 2. Also enable native scroll on mobile (replaces the JS swipe trick) ── */
+.form-grid-container.column-limit-reached {
+    overflow-x: auto !important;
+    width: 100%;
+}
+
+/* ── 3. While a row is open for inline editing: stop clipping pickers ──
+   :has() is supported in Chrome 105+, Firefox 121+, Safari 15.4+          */
+.form-grid-container.column-limit-reached:has(.grid-row.grid-row-open) {
+    overflow-x: clip !important;
+    overflow-y: unset !important;
+}
+.form-grid-container.column-limit-reached:has(.grid-row.grid-row-open) .form-grid {
+    left: 0 !important;
+}
+
+/* ── 4a. Grid must expand past container width to trigger the scrollbar ── */
+.column-limit-reached .form-grid {
+    min-width: max-content !important;
+}
+
+/* ── 4b. Fixed pixel widths replace Bootstrap % widths in scroll mode ──
+   flex: 0 0 (no grow) keeps header labels exactly above their inputs.
+   Mirrors Frappe 16's col_sizes map: 1→60 2→100 3→140 4→200 … 12→600  */
+.column-limit-reached .grid-static-col.col-xs-1  { flex: 0 0 60px  !important; width:  60px !important; min-width:  60px !important; }
+.column-limit-reached .grid-static-col.col-xs-2  { flex: 0 0 100px !important; width: 100px !important; min-width: 100px !important; }
+.column-limit-reached .grid-static-col.col-xs-3  { flex: 0 0 140px !important; width: 140px !important; min-width: 140px !important; }
+.column-limit-reached .grid-static-col.col-xs-4  { flex: 0 0 200px !important; width: 200px !important; min-width: 200px !important; }
+.column-limit-reached .grid-static-col.col-xs-5  { flex: 0 0 250px !important; width: 250px !important; min-width: 250px !important; }
+.column-limit-reached .grid-static-col.col-xs-6  { flex: 0 0 300px !important; width: 300px !important; min-width: 300px !important; }
+.column-limit-reached .grid-static-col.col-xs-7  { flex: 0 0 350px !important; width: 350px !important; min-width: 350px !important; }
+.column-limit-reached .grid-static-col.col-xs-8  { flex: 0 0 400px !important; width: 400px !important; min-width: 400px !important; }
+.column-limit-reached .grid-static-col.col-xs-9  { flex: 0 0 450px !important; width: 450px !important; min-width: 450px !important; }
+.column-limit-reached .grid-static-col.col-xs-10 { flex: 0 0 500px !important; width: 500px !important; min-width: 500px !important; }
+.column-limit-reached .grid-static-col.col-xs-11 { flex: 0 0 550px !important; width: 550px !important; min-width: 550px !important; }
+.column-limit-reached .grid-static-col.col-xs-12 { flex: 0 0 600px !important; width: 600px !important; min-width: 600px !important; }
+
+/* ── 5. Checkbox + row-index: fixed widths (same in heading & data rows)
+   Without explicit sizes these auto-flex columns grow into all remaining
+   space inside the heading row, making the checkbox area huge.         */
+.column-limit-reached .grid-heading-row .data-row .row-check,
+.column-limit-reached .grid-body .data-row .row-check {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    position: sticky !important;
+    left: 0 !important;
+    z-index: 2 !important;
+}
+.column-limit-reached .grid-heading-row .data-row .row-index,
+.column-limit-reached .grid-body .data-row .row-index {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    position: sticky !important;
+    left: 30px !important;
+    z-index: 2 !important;
+}
+.column-limit-reached .grid-body .data-row .row-check,
+.column-limit-reached .grid-body .data-row .row-index {
+    background: var(--fg-color) !important;
+}
+.column-limit-reached .grid-heading-row .data-row .row-check,
+.column-limit-reached .grid-heading-row .data-row .row-index {
+    background: var(--subtle-accent, var(--control-bg)) !important;
+}
+
+/* ── 6. Edit / configure button: sticky on the right ──
+   Only targets action cols — those WITHOUT a col-xs-* class
+   (data cols always have col-xs-N; gear/pencil cols don't)  */
+.column-limit-reached .data-row.row > .col.grid-static-col:last-child:not([class*="col-xs-"]) {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 2 !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    background: var(--fg-color) !important;
+}
+.column-limit-reached .grid-heading-row .data-row.row > .col.grid-static-col:last-child:not([class*="col-xs-"]) {
+    background: var(--subtle-accent, var(--control-bg)) !important;
+}
+
+/* ── 7. Row alignment in scroll mode ──
+   Bootstrap 3 .row has margin-left/right: -15px so that col padding
+   cancels it out.  Frappe overrides col padding to var(--grid-padding)
+   (8px), so the cancellation no longer works: the row sticks out 15px
+   to the left of its parent, hiding the first 15px of every data column
+   under the sticky row-index column.  Zeroing the margins fixes it.   */
+.column-limit-reached .grid-heading-row .data-row.row,
+.column-limit-reached .grid-body .data-row.row {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ── 8. Prominent scrollbar — visible below child table ── */
+.form-grid-container.column-limit-reached {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-400, #aaa) transparent;
+}
+.form-grid-container.column-limit-reached::-webkit-scrollbar {
+    height: 8px !important;
+}
+.form-grid-container.column-limit-reached::-webkit-scrollbar-track {
+    background: var(--gray-100, #f0f0f0) !important;
+    border-radius: 4px !important;
+}
+.form-grid-container.column-limit-reached::-webkit-scrollbar-thumb {
+    background: var(--gray-500, #888) !important;
+    border-radius: 4px !important;
+}
+.form-grid-container.column-limit-reached::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-700, #555) !important;
+}
+
+/* ── 9. Link / autocomplete dropdowns ──
+   While the dropdown is open JS adds .grid-has-open-dropdown to the
+   container, temporarily removing the clip so the list is visible.   */
+.form-grid-container.column-limit-reached.grid-has-open-dropdown {
+    overflow: visible !important;
+}
+.form-grid-container .awesomplete > ul {
+    z-index: 1060 !important;
+}
+.form-grid-container .dropdown-menu {
+    z-index: 1060 !important;
+}
+
+/* ── 10. Header / input column alignment ──
+   --padding-md (15px) on .grid-row and Bootstrap .row { margin-left:-15px }
+   cancel out for data rows but NOT for the heading row (padding=0), so data
+   cols start 15px to the right of heading cols.  Zeroing .grid-row's
+   horizontal padding makes both rows start at the same x-position.
+
+   Also fix .form-in-grid: its margin:-15px trick was counteracting the
+   grid-row padding we just removed — reset it to 0 in scroll mode.     */
+.column-limit-reached .grid-row {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+.column-limit-reached .grid-row-open .form-in-grid {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ============================================================
+   §37  MULTICHECK FIELD SEARCH  (Add / Remove Columns dialog)
+   ============================================================ */
+
+.mcs-search-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+    background: var(--control-bg) !important;
+    border: 1.5px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 0 10px !important;
+    transition: border-color 0.15s ease !important;
+}
+.mcs-search-wrap:focus-within {
+    border-color: #0078D7 !important;
+    box-shadow: 0 0 0 3px rgba(0,120,215,0.12) !important;
+}
+
+.mcs-search-icon {
+    display: flex !important;
+    align-items: center !important;
+    color: var(--text-muted) !important;
+    flex-shrink: 0 !important;
+}
+
+.mcs-search-input {
+    flex: 1 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 8px 0 !important;
+    font-size: 13px !important;
+    color: var(--text-color) !important;
+    box-shadow: none !important;
+}
+.mcs-search-input::placeholder {
+    color: var(--text-muted) !important;
+    font-weight: 400 !important;
+}
+
+.mcs-clear-btn {
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    opacity: 0.7 !important;
+    transition: opacity 0.15s ease !important;
+}
+.mcs-clear-btn:hover { opacity: 1 !important; }

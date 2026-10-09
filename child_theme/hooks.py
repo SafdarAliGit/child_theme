@@ -9,8 +9,8 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/child_theme/css/child_theme.css"
-# app_include_js = "/assets/child_theme/js/child_theme.js"
+app_include_css = "/assets/child_theme/css/child_theme.css"
+app_include_js = "/assets/child_theme/js/child_theme.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/child_theme/css/child_theme.css"
