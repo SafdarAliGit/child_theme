@@ -272,6 +272,11 @@ a.add-new-fields:hover {
 .column-limit-reached .form-grid {
     min-width: max-content !important;
 }
+/* While a row's edit form is open, drop back to the container width; otherwise
+   the form is as wide as all the columns together and its right side is cut. */
+.form-grid-container.column-limit-reached:has(.grid-row.grid-row-open) .form-grid {
+    min-width: 0 !important;
+}
 
 /* ── 4b. Fixed pixel widths replace Bootstrap % widths in scroll mode ──
    flex: 0 0 (no grow) keeps header labels exactly above their inputs.
